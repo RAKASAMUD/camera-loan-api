@@ -10,8 +10,8 @@ Koordinator: Claude Code (repo lokal). Eksekutor: agy, memakai browser Orca yang
 - Commit hanya atas nama pemilik repo (git config sudah diatur), tanpa trailer Co-Authored-By.
 
 ## Tahap
-1. **Cek status resource.** Konsol: apakah `loan-vpc`, `loan-db`, `loan-app` masih ada dan statusnya? Learner Lab bisa mereset sesi dan IP publik EC2 bisa berubah. Laporkan IP/endpoint terbaru.
-2. **Pulihkan jika perlu.** Start EC2/RDS yang berhenti. Perbarui `DB_HOST` di `.env` EC2 bila endpoint berubah.
+1. **Konfirmasi kondisi.** Semua resource lama sudah hilang. Anggaran Learner Lab tersisa sekitar $17,9 dari $40; pantau angka "Used" di halaman lab.
+2. **Bangun dari nol** mengikuti `docs/deployment-plan.md` bagian 1-5, sambil mengambil bukti 01-09 sesuai `CHECKLIST.md`. Urutan: VPC -> SG -> RDS (mulai lebih dulu, butuh beberapa menit) -> EC2. Repo public, jadi `git clone https://github.com/RAKASAMUD/camera-loan-api.git` tanpa login. Laporkan IP/endpoint yang dibuat.
 3. **Pasang service systemd** (`evidence/TESTING.md` bagian 0) -> `10-service-status.png`.
 4. **Persistence test** (bagian 1) -> `11`, `12`.
 5. **Uji keamanan** (bagian 2) -> `13`, `14`.
