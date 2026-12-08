@@ -87,8 +87,9 @@ curl -X DELETE http://<EC2_IP>:3000/loans/1
 Skenario dan hasil ada di [`docs/evidence/TESTING.md`](docs/evidence/TESTING.md) dan [`docs/evidence/CHECKLIST.md`](docs/evidence/CHECKLIST.md): fungsi CRUD, persistence (restart + reboot), keamanan (RDS tidak bisa diakses dari internet, hanya port 22/3000 terbuka), serta failure/recovery (aplikasi dimatikan, RDS dimatikan).
 
 ## Video demo
-<!-- TODO: isi link video (3-5 menit, akses publik) -->
-Link: _belum diisi_
+Durasi 4 menit 14 detik, tanpa suara, dengan keterangan teks di layar: use case, rancangan dan as-built, alasan layanan beserta trade-off, walkthrough AWS Console (VPC, security group, RDS, EC2), demo API langsung dari internet (health, create, read, update, delete), lalu hasil uji persistence, keamanan, dan failure/recovery.
+
+File: [`docs/demo/camera-loan-demo.mp4`](docs/demo/camera-loan-demo.mp4) (di GitHub: https://github.com/RAKASAMUD/camera-loan-api/blob/main/docs/demo/camera-loan-demo.mp4)
 
 ## Cleanup
 Setelah bukti dan video selesai, hentikan resource agar tidak ada biaya:
