@@ -166,7 +166,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-6xl gap-6 px-6 py-8 lg:grid-cols-[22rem_1fr]">
+      <main className="mx-auto grid max-w-6xl gap-6 px-6 py-8 xl:grid-cols-[22rem_1fr]">
         <Card className="h-fit">
           <CardHeader>
             <CardTitle className="text-primary">Tambah peminjaman</CardTitle>
