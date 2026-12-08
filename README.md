@@ -70,7 +70,7 @@ curl -X DELETE http://<EC2_IP>:3000/loans/1
 ```
 
 ## Pengujian dan bukti
-Skenario dan hasil ada di [`evidence/TESTING.md`](evidence/TESTING.md) dan [`evidence/CHECKLIST.md`](evidence/CHECKLIST.md): fungsi CRUD, persistence (restart + reboot), keamanan (RDS tidak bisa diakses dari internet, hanya port 22/3000 terbuka), serta failure/recovery (aplikasi dimatikan, RDS dimatikan).
+Skenario dan hasil ada di [`docs/evidence/TESTING.md`](docs/evidence/TESTING.md) dan [`docs/evidence/CHECKLIST.md`](docs/evidence/CHECKLIST.md): fungsi CRUD, persistence (restart + reboot), keamanan (RDS tidak bisa diakses dari internet, hanya port 22/3000 terbuka), serta failure/recovery (aplikasi dimatikan, RDS dimatikan).
 
 ## Video demo
 <!-- TODO: isi link video (3-5 menit, akses publik) -->
@@ -90,5 +90,5 @@ sql/        schema database
 scripts/    check-db.js (tes koneksi EC2 -> RDS)
 deploy/     unit systemd (camera-loan.service)
 docs/       diagram, design brief, deployment plan, panduan setup AWS
-evidence/   screenshot dan output test
+docs/evidence/  screenshot dan output test
 ```

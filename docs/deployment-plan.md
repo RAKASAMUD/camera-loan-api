@@ -1,6 +1,6 @@
 # Deployment Plan - Track A (EC2 + RDS MySQL)
 
-Panduan langkah di AWS (us-east-1). Catat nama/ID resource dan ambil screenshot di tiap langkah bertanda **[BUKTI]** (simpan ke folder `evidence/`).
+Panduan langkah di AWS (us-east-1). Catat nama/ID resource dan ambil screenshot di tiap langkah bertanda **[BUKTI]** (simpan ke folder `docs/evidence/`).
 
 
 ## 1. Network (VPC)
