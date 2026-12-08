@@ -56,6 +56,9 @@ Catatan: instance lab dibuat ulang setiap Start Lab, sehingga pemasangan aplikas
 | PUT | `/loans/:id` | Ubah data / status |
 | DELETE | `/loans/:id` | Hapus peminjaman |
 | GET | `/health` | Cek aplikasi + koneksi DB |
+| GET | `/` | Halaman web (UI) untuk mengelola peminjaman |
+
+UI web (React + Vite + komponen shadcn/Watermelon, ikon Lucide, palet putih-biru-kuning) memanggil endpoint di atas dari origin yang sama. Source ada di `web/`, hasil build di `public/` (sudah di-commit, jadi server tidak perlu Node build). Build ulang: `cd web && npm install && npm run build`.
 
 ## Menjalankan
 ```bash
@@ -87,7 +90,7 @@ curl -X DELETE http://<EC2_IP>:3000/loans/1
 Skenario dan hasil ada di [`docs/evidence/TESTING.md`](docs/evidence/TESTING.md) dan [`docs/evidence/CHECKLIST.md`](docs/evidence/CHECKLIST.md): fungsi CRUD, persistence (restart + reboot), keamanan (RDS tidak bisa diakses dari internet, hanya port 22/3000 terbuka), serta failure/recovery (aplikasi dimatikan, RDS dimatikan).
 
 ## Video demo
-Durasi 4 menit 14 detik, tanpa suara, dengan keterangan teks di layar: use case, rancangan dan as-built, alasan layanan beserta trade-off, walkthrough AWS Console (VPC, security group, RDS, EC2), demo API langsung dari internet (health, create, read, update, delete), lalu hasil uji persistence, keamanan, dan failure/recovery.
+Durasi 3 menit 5 detik, tanpa suara, dengan keterangan teks di layar. Isinya: demo UI (tambah, lihat, kembalikan, hapus data) yang direkam langsung dari aplikasi di EC2, bukti REST API (curl CRUD dan validasi), walkthrough AWS Console (VPC, security group, RDS, EC2), lalu hasil uji deployment, persistence, keamanan, dan failure/recovery. Output terminal pada video diambil dari berkas di `docs/evidence/` (header HTTP yang tidak penting diringkas; berkas lengkap ada di folder itu).
 
 File: [`docs/demo/camera-loan-demo.mp4`](docs/demo/camera-loan-demo.mp4) (di GitHub: https://github.com/RAKASAMUD/camera-loan-api/blob/main/docs/demo/camera-loan-demo.mp4)
 
@@ -101,6 +104,8 @@ Setelah bukti dan video selesai, hentikan resource agar tidak ada biaya:
 ## Struktur
 ```
 src/        kode API (server.js, db.js)
+web/        source UI (React + Vite); hasil build ada di public/
+public/     UI hasil build, dilayani Express
 sql/        schema database
 scripts/    check-db.js (tes koneksi EC2 -> RDS)
 deploy/     unit systemd (camera-loan.service)

@@ -22,7 +22,7 @@ Perintah dan skenario: [`TESTING.md`](TESTING.md). Bukti konsol berupa screensho
 - [x] `19-validation-errors.txt` - 400 untuk input salah, 404 untuk id tidak ada
 
 ## C. Penyerahan (belum)
-- [x] Video demo 4:14 (`docs/demo/camera-loan-demo.mp4`), linknya ada di README
+- [x] Video demo 3:05 (`docs/demo/camera-loan-demo.mp4`), linknya ada di README
 - [ ] Repo GitHub public (sudah public; cek lagi sebelum submit)
 - [ ] Tidak ada password/key di repo (sudah dipindai; cek lagi sebelum submit)
 - [ ] Setelah video selesai: hentikan/hapus EC2 dan RDS yang berbiaya (lihat Cleanup di README)
