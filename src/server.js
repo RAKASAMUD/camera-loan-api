@@ -1,9 +1,13 @@
 require('dotenv').config();
+const path = require('path');
 const express = require('express');
 const pool = require('./db');
 
 const app = express();
 app.use(express.json());
+
+// UI web statis (hasil build folder web/) dilayani dari server yang sama
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 const STATUSES = ['BORROWED', 'RETURNED'];
 
