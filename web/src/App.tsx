@@ -299,7 +299,7 @@ export default function App() {
           </div>
         </section>
       </main>
-      <Toaster position="top-right" richColors />
+      <Toaster theme="light" position="top-right" richColors />
     </div>
   )
 }
