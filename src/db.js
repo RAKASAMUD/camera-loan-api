@@ -9,6 +9,7 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 5,
+  connectTimeout: 5000, // gagal cepat bila DB tidak merespons (mis. RDS sedang stop)
   dateStrings: true
 });
 

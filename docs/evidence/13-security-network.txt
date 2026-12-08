@@ -1,0 +1,31 @@
+# Uji keamanan dari laptop (jaringan publik), 2026-12-08T04:02:58Z
+
+## 1. RDS tidak bisa dijangkau dari internet (Public access = No)
+$ nslookup loan-db.chgqulapru9c.us-east-1.rds.amazonaws.com
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+$ koneksi TCP ke loan-db.chgqulapru9c.us-east-1.rds.amazonaws.com:3306 (timeout 8s)
+GAGAL/timeout -> RDS tidak dapat diakses dari internet (sesuai desain)
+
+## 2. Port yang terbuka di EC2 13.222.169.140
+port 22 : TERBUKA
+port 80 : TERBUKA
+port 443 : tertutup/difilter
+port 3000 : TERBUKA
+port 3306 : tertutup/difilter
+port 8080 : tertutup/difilter
+
+## 3. Dari dalam VPC (di EC2): endpoint RDS ter-resolve ke IP PRIVAT dan terjangkau
+$ getent hosts loan-db.chgqulapru9c.us-east-1.rds.amazonaws.com
+10.16.40.179    loan-db.chgqulapru9c.us-east-1.rds.amazonaws.com
+
+$ koneksi TCP ke 3306 dari EC2
+TERBUKA dari EC2 (diizinkan oleh loan-db-sg: sumber SG aplikasi)
+
+## 4. Resolusi dari laptop lewat resolver publik 8.8.8.8
+
+Name:    loan-db.chgqulapru9c.us-east-1.rds.amazonaws.com
+Address:  10.16.40.179
+

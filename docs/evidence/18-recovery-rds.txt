@@ -1,0 +1,9 @@
+# Failure/recovery B (lanjutan): RDS dinyalakan lagi (Actions > Start), 2026-12-08T04:11:30Z
+Start diminta 04:11:17Z (aplikasi TIDAK di-restart)
+
+04:11:39Z RDS=Starting | /health ->  [HTTP 000]
+04:12:13Z RDS=Starting | /health ->  [HTTP 000]
+04:12:47Z RDS=Starting | /health ->  [HTTP 000]
+04:13:21Z RDS=Starting | /health ->  [HTTP 000]
+04:13:55Z RDS=Starting | /health -> {"status":"error","db":"connect ECONNREFUSED 10.16.40.179:3306"} [HTTP 500]
+04:14:22Z RDS=Starting | /health -> {"status":"ok","db":"connected"} [HTTP 200]

@@ -1,30 +1,29 @@
-# Checklist Bukti (Deliverable 4)
+# Checklist Bukti
 
-Simpan screenshot/log di folder ini. Skenario dan perintah lengkap: [`TESTING.md`](TESTING.md).
+Perintah dan skenario: [`TESTING.md`](TESTING.md). Bukti konsol berupa screenshot (PNG), hasil perintah berupa log (TXT) lengkap dengan waktu (UTC).
 
-## A. Deployment (sudah ada)
-- [x] `01-console-region.png` - AWS console + region
-- [x] `02-vpc-resource-map.png` - VPC dengan subnet, route table, IGW
-- [x] `03-sg-app-inbound.png` - inbound `loan-app-sg`
-- [x] `04-sg-db-inbound.png` - inbound `loan-db-sg` (hanya dari `loan-app-sg`)
-- [x] `05-rds-detail.png` - RDS Available, Public access = No
-- [x] `06-ec2-running.png` - instance running + public IP
-- [x] `07-check-db.png` - output `npm run check-db`
-- [x] `08-health.png` - hasil `GET /health`
-- [x] `09-crud-test.png` - output curl POST, GET, PUT, DELETE
+## A. Deployment
+- [x] `01-console-region.png` - AWS Console + region us-east-1
+- [x] `02-vpc-resource-map.png` - LabVPC: 2 AZ, public dan private subnet, route table
+- [x] `03-sg-app-inbound.png` - inbound SG server aplikasi (22, 80, 3000)
+- [x] `04-sg-db-inbound.png` - inbound `loan-db-sg` (3306 hanya dari security group, bukan IP)
+- [x] `05-rds-detail.png` - RDS `loan-db` Available, Internet access gateway Disabled (tidak publik)
+- [x] `06-ec2-running.png` - EC2 running, IP publik, tanpa IAM role
+- [x] `07-check-db.txt` - `npm run check-db` dari EC2 ke RDS
+- [x] `08-health.txt` - `GET /health`
+- [x] `09-crud-test.txt` - POST, GET, PUT, DELETE dari laptop lewat internet
+- [x] `10-service-status.txt` - `systemctl status camera-loan` (active, enabled)
 
-## B. Pengujian lanjutan (belum)
-- [ ] `10-service-status.png` - `systemctl status camera-loan` (active, enabled)
-- [ ] `11-persistence-before.png` dan `12-persistence-after.png` - data sama sebelum dan sesudah restart service / reboot EC2
-- [ ] `13-security-rds-from-laptop.png` - koneksi ke RDS dari laptop timeout/ditolak
-- [ ] `14-security-port-scan.png` - port selain 22 dan 3000 tertutup
-- [ ] `15-failure-app-kill.png` dan `16-recovery-app.png` - proses dimatikan, systemd menghidupkan lagi
-- [ ] `17-failure-rds-stop.png` dan `18-recovery-rds.png` - `/health` 500 saat RDS mati, kembali ok saat RDS hidup
-- [ ] `19-validation-errors.png` - 400 untuk input kosong/status salah, 404 untuk id tak ada
+## B. Persistence, keamanan, failure/recovery
+- [x] `11-persistence-before.txt` dan `12-persistence-after.txt` - data sama setelah restart service dan reboot EC2
+- [x] `13-security-network.txt` - RDS tidak terjangkau dari internet (IP privat), port yang terbuka
+- [x] `15-failure-app-kill.txt` - proses dimatikan paksa, systemd menghidupkan lagi
+- [x] `17-failure-rds-stop.txt` dan `18-recovery-rds.txt` - RDS dihentikan lalu dinyalakan, `/health` pulih tanpa restart aplikasi
+- [x] `19-validation-errors.txt` - 400 untuk input salah, 404 untuk id tidak ada
 
-## C. Penyerahan
+## C. Penyerahan (belum)
 - [ ] Video demo 3-5 menit (link publik) ditaruh di README
-- [ ] Repo GitHub public
-- [ ] Tidak ada password/key di repo
-- [ ] EC2 dan RDS di-stop/dihapus setelah semua bukti dan video selesai
+- [ ] Repo GitHub public (sudah public; cek lagi sebelum submit)
+- [ ] Tidak ada password/key di repo (sudah dipindai; cek lagi sebelum submit)
+- [ ] Setelah video selesai: hentikan/hapus EC2 dan RDS yang berbiaya (lihat Cleanup di README)
 - [ ] Zip `NIU_NamaLengkap_CC.zip`

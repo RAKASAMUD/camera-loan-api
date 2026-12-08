@@ -1,0 +1,8 @@
+# Persistence test (lanjutan): setelah reboot EC2, 2026-12-08T04:04:38Z
+$ GET /health
+{"status":"ok","db":"connected"}
+$ GET /loans (data harus sama seperti sebelum reboot)
+[{"id":1,"camera_name":"Canon EOS 200D","borrower_name":"Budi","loan_date":"2026-12-08","due_date":"2026-12-11","status":"RETURNED"}]
+
+uptime: up 0 minutes
+camera-loan: active / enabled

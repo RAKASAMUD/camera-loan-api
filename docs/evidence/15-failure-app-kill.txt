@@ -1,0 +1,17 @@
+# Failure/recovery A: proses aplikasi dimatikan paksa, 2026-12-08T04:04:50Z
+
+## Kondisi awal
+{"status":"ok","db":"connected"}
+PID sebelum: 410
+$ sudo kill -9 <PID>  (simulasi crash)
+status segera setelah kill: activating
+GET /health tepat setelah crash:
+ [HTTP 000] [tidak ada respons]
+
+
+## Setelah ~6 detik (Restart=always, RestartSec=3)
+status: active
+PID sesudah: 937
+NRestarts: 1
+GET /health setelah pulih:
+{"status":"ok","db":"connected"} [HTTP 200]

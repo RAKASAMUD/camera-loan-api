@@ -1,0 +1,12 @@
+# Persistence test, 2026-12-08T04:03:50Z
+
+## SEBELUM: GET /loans
+[{"id":1,"camera_name":"Canon EOS 200D","borrower_name":"Budi","loan_date":"2026-12-08","due_date":"2026-12-11","status":"RETURNED"}]
+
+## 1) systemctl restart camera-loan
+active
+GET /loans setelah restart service:
+[{"id":1,"camera_name":"Canon EOS 200D","borrower_name":"Budi","loan_date":"2026-12-08","due_date":"2026-12-11","status":"RETURNED"}]
+
+## 2) sudo reboot (EC2)
+reboot dikirim 04:04:01Z

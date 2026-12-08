@@ -23,6 +23,20 @@ Mencatat peminjaman kamera: kamera apa, siapa yang meminjam, kapan dipinjam, bat
 
 Trade-off: tanpa NAT Gateway dan Elastic IP untuk menekan biaya (IP publik EC2 berubah bila di-stop/start); Single-AZ agar murah, dengan konsekuensi tidak ada failover otomatis; EC2 tanpa IAM role karena app tidak memanggil API AWS.
 
+## As-built: perbedaan dari rencana awal
+Lab yang dipakai (AWS Academy, akun sandbox) membatasi izin IAM: `ec2:CreateVpc`, `ec2:RunInstances`, `rds:CreateDBSubnetGroup`, dan `ec2:ModifyNetworkInterfaceAttribute` ditolak. Maka implementasi sebenarnya:
+
+| Rencana | Implementasi (as-built) |
+|---|---|
+| VPC baru `loan-vpc` | **LabVPC** bawaan lab (`10.16.0.0/16`), 2 public + 2 private subnet di us-east-1a/1b |
+| EC2 baru `loan-app` (Amazon Linux 2023) | **Instance bawaan lab** `MonolithicAppServer` (Ubuntu 20.04, t2.micro, Public Subnet1, tanpa IAM role). Aplikasi ini dipasang di sana; aplikasi contoh lab tetap berjalan di port 80, aplikasi kita di port 3000. Node 18 dipasang di home user karena bawaannya Node 10. |
+| SG aplikasi `loan-app-sg` | SG milik lab ditambah aturan **TCP 3000**; `loan-app-sg` dibuat tetapi tidak bisa dipasang ke instance |
+| SG database `loan-db-sg` (3306 dari SG aplikasi) | Sesuai rencana: 3306 hanya dari security group (SG lab dan `loan-app-sg`), bukan IP |
+| DB subnet group `loan-db-subnet` | Subnet group bawaan LabVPC (Private Subnet 1 dan 2) |
+| RDS MySQL, Public access No | Sesuai rencana (`db.t3.micro`, MySQL 8.4, Single-AZ) |
+
+Catatan: instance lab dibuat ulang setiap Start Lab, sehingga pemasangan aplikasi harus diulang bila lab di-restart (langkah ada di `docs/deployment-plan.md`; unit systemd perlu path `ubuntu` dan Node 18).
+
 ## Entity: `loans`
 | Field | Tipe | Keterangan |
 |---|---|---|

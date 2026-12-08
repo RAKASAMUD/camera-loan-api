@@ -1,0 +1,11 @@
+$ curl -i http://13.222.169.140:3000/health
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 32
+ETag: W/"20-fn8wukB3qWXpoOZcs+fokXsXIe0"
+Date: Tue, 08 Dec 2026 04:02:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok","db":"connected"}

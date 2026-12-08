@@ -1,0 +1,70 @@
+# CRUD test dari laptop ke EC2 (http://13.222.169.140:3000), 2026-12-08T04:02:43Z
+
+$ POST /loans
+HTTP/1.1 201 Created
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 127
+ETag: W/"7f-Dlt5XsZqRR0R0A38d7dly4auisQ"
+Date: Tue, 08 Dec 2026 04:02:45 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"id":2,"camera_name":"Sony A6000","borrower_name":"Sari","loan_date":"2026-12-08","due_date":"2026-12-12","status":"BORROWED"}
+
+$ GET /loans
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 261
+ETag: W/"105-CTi31NM+zUaatPzg3EeAbJ6KIE0"
+Date: Tue, 08 Dec 2026 04:02:45 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+[{"id":2,"camera_name":"Sony A6000","borrower_name":"Sari","loan_date":"2026-12-08","due_date":"2026-12-12","status":"BORROWED"},{"id":1,"camera_name":"Canon EOS 200D","borrower_name":"Budi","loan_date":"2026-12-08","due_date":"2026-12-11","status":"RETURNED"}]
+
+$ GET /loans/2
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 127
+ETag: W/"7f-Dlt5XsZqRR0R0A38d7dly4auisQ"
+Date: Tue, 08 Dec 2026 04:02:46 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"id":2,"camera_name":"Sony A6000","borrower_name":"Sari","loan_date":"2026-12-08","due_date":"2026-12-12","status":"BORROWED"}
+
+$ PUT /loans/2 (status RETURNED)
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 127
+ETag: W/"7f-0m/CeC8Ql8u9hhifcoXXweypjPQ"
+Date: Tue, 08 Dec 2026 04:02:46 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"id":2,"camera_name":"Sony A6000","borrower_name":"Sari","loan_date":"2026-12-08","due_date":"2026-12-12","status":"RETURNED"}
+
+$ DELETE /loans/2
+HTTP/1.1 204 No Content
+X-Powered-By: Express
+Date: Tue, 08 Dec 2026 04:02:47 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+
+$ GET /loans/2 (setelah dihapus)
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 32
+ETag: W/"20-dzD/4DbrXknqqiCEWrzThJYEkYc"
+Date: Tue, 08 Dec 2026 04:02:47 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Loan tidak ditemukan"}

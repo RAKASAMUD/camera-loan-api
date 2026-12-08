@@ -1,0 +1,11 @@
+# Failure/recovery B: RDS dihentikan (Console > Actions > Stop temporarily), 2026-12-08T04:06:43Z
+Stop diminta 04:06:12Z
+
+04:06:44Z RDS=Stopping | /health -> {"status":"error","db":"connect ECONNREFUSED 10.16.40.179:3306"} [HTTP 500]
+04:07:16Z RDS=Stopping | /health -> {"status":"error","db":"connect ECONNREFUSED 10.16.40.179:3306"} [HTTP 500]
+04:07:47Z RDS=Stopping | /health -> {"status":"error","db":"connect ECONNREFUSED 10.16.40.179:3306"} [HTTP 500]
+04:08:24Z RDS=Stopping | /health ->  [HTTP 000]
+04:09:02Z RDS=Stopping | /health ->  [HTTP 000]
+04:09:39Z RDS=Stopping | /health ->  [HTTP 000]
+04:10:16Z RDS=Stopping | /health ->  [HTTP 000]
+04:10:54Z RDS=Stopped | /health ->  [HTTP 000]

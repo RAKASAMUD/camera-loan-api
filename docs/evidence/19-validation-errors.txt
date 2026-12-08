@@ -1,0 +1,37 @@
+# Validasi input, 2026-12-08T04:02:47Z
+
+$ POST /loans body kosong (harap 400)
+HTTP/1.1 400 Bad Request
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 71
+ETag: W/"47-SFJR8J8b13zPMs0C7ItZERTFgHo"
+Date: Tue, 08 Dec 2026 04:02:48 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"camera_name, borrower_name, loan_date, due_date wajib diisi"}
+
+$ PUT /loans/1 status tidak valid (harap 400)
+HTTP/1.1 400 Bad Request
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 59
+ETag: W/"3b-7Epk2kMHPmxc2ohc0Nujz/W9Jb8"
+Date: Tue, 08 Dec 2026 04:02:49 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"status harus salah satu dari BORROWED, RETURNED"}
+
+$ GET /loans/99999 (harap 404)
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 32
+ETag: W/"20-dzD/4DbrXknqqiCEWrzThJYEkYc"
+Date: Tue, 08 Dec 2026 04:02:49 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Loan tidak ditemukan"}

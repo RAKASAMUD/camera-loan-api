@@ -1,0 +1,13 @@
+$ systemctl status camera-loan
+● camera-loan.service - Camera Loan API (Node.js + Express)
+     Loaded: loaded (/etc/systemd/system/camera-loan.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2026-12-08 04:02:13 UTC; 30s ago
+   Main PID: 9699 (node)
+      Tasks: 11 (limit: 1119)
+     Memory: 20.2M
+     CGroup: /system.slice/camera-loan.service
+             └─9699 /home/ubuntu/node18/bin/node src/server.js
+
+Dec 08 04:02:13 ip-10-16-10-248 systemd[1]: Started Camera Loan API (Node.js + Express).
+Dec 08 04:02:14 ip-10-16-10-248 node[9699]: API listening on :3000
+is-enabled: enabled
