@@ -84,7 +84,7 @@ Soal security:
 | Kebutuhan                                       | Layanan                                    | File terkait                                                       |
 | ----------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------ |
 | Network terisolasi, public dan private subnet   | VPC (LabVPC), Internet Gateway             | Diatur lewat Console                                               |
-| Firewall per layanan                            | Security group aplikasi dan `loan-db-sg`   | [`deployment-plan.md`](docs/deployment-plan.md)                    |
+| Firewall per layanan                            | Security group aplikasi dan `loan-db-sg`   | Diatur lewat Console                                                      |
 | Server aplikasi                                 | EC2 (Ubuntu 20.04, t2.micro)               | [`deploy/camera-loan.service`](deploy/camera-loan.service)         |
 | Database                                        | RDS MySQL 8.4 `db.t3.micro`                | [`sql/schema.sql`](sql/schema.sql), [`.env.example`](.env.example) |
 
@@ -108,7 +108,7 @@ Lab (AWS Academy sandbox) membatasi izin IAM, sehingga `ec2:CreateVpc`, `ec2:Run
 | DB subnet group `loan-db-subnet`        | Subnet group bawaan LabVPC (Private Subnet 1 dan 2)                                                                                                                                                                                   |
 | RDS MySQL, Public access No             | Sesuai rencana (`db.t3.micro`, MySQL 8.4, Single-AZ)                                                                                                                                                                                  |
 
-Instance lab dibuat ulang setiap Start Lab, jadi kalau lab di-restart aplikasi harus dipasang lagi (langkahnya ada di [`deployment-plan.md`](docs/deployment-plan.md)). Di Ubuntu, unit systemd perlu `User=ubuntu`, path home `ubuntu`, dan Node 18.
+Instance lab dibuat ulang setiap Start Lab, jadi kalau lab di-restart aplikasi harus dipasang lagi (langkahnya sama dengan bagian [Menjalankan dan menguji](#menjalankan-dan-menguji)). Di Ubuntu, unit systemd perlu `User=ubuntu`, path home `ubuntu`, dan Node 18.
 
 ## Entity `loans`
 
@@ -163,9 +163,9 @@ curl -X PUT http://<EC2_IP>:3000/loans/1 -H "Content-Type: application/json" -d 
 curl -X DELETE http://<EC2_IP>:3000/loans/1
 ```
 
-Catatan biaya: EC2 dan RDS ditagih selama menyala, jadi di-stop kalau sudah tidak dipakai. RDS yang di-stop akan menyala lagi otomatis setelah 7 hari. Langkahnya ada di bagian 7 [`deployment-plan.md`](docs/deployment-plan.md).
+Catatan biaya: EC2 dan RDS ditagih selama menyala, jadi di-stop kalau sudah tidak dipakai. RDS yang di-stop akan menyala lagi otomatis setelah 7 hari. Untuk instance bawaan lab, pakai Stop dan jangan Terminate.
 
-Langkah setup AWS lengkap ada di [`deployment-plan.md`](docs/deployment-plan.md). Cara mengulang semua pengujian ada di bagian 6 [`TESTING.md`](docs/evidence/TESTING.md).
+Cara mengulang semua pengujian ada di bagian 6 [`TESTING.md`](docs/evidence/TESTING.md).
 
 ## Arah pengembangan
 
@@ -188,7 +188,7 @@ public/         hasil build UI, dilayani Express
 sql/            schema database
 scripts/        check-db.js (tes koneksi EC2 ke RDS)
 deploy/         unit systemd (camera-loan.service)
-docs/           diagram, design brief, deployment plan
+docs/           diagram arsitektur
 docs/evidence/  screenshot, log pengujian, TESTING.md
 docs/demo/      video demo
 ```
