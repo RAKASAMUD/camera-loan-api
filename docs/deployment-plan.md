@@ -39,4 +39,8 @@ curl http://<EC2_PUBLIC_IP>:3000/loans
 ```
 
 ## 7. Setelah selesai
-Stop atau hapus EC2 dan RDS agar tidak ada biaya.
+Hentikan resource supaya tidak memakai anggaran lab:
+1. RDS: pilih `loan-db`, lalu Actions, Stop temporarily. RDS menyala lagi otomatis setelah 7 hari; pilih Delete kalau tidak dipakai lagi.
+2. EC2: Stop `MonolithicAppServer` (instance bawaan lab, jangan di-terminate) dan hentikan juga instance Cloud9 bawaan lab.
+3. Hapus security group `loan-app-sg` yang tidak terpasang, kalau memang tidak diperlukan.
+4. Cek bahwa tidak ada NAT Gateway, Load Balancer, atau Elastic IP yang tersisa.

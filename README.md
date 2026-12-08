@@ -163,30 +163,21 @@ curl -X PUT http://<EC2_IP>:3000/loans/1 -H "Content-Type: application/json" -d 
 curl -X DELETE http://<EC2_IP>:3000/loans/1
 ```
 
+Catatan biaya: EC2 dan RDS ditagih selama menyala, jadi di-stop kalau sudah tidak dipakai. RDS yang di-stop akan menyala lagi otomatis setelah 7 hari. Langkahnya ada di bagian 7 [`deployment-plan.md`](docs/deployment-plan.md).
+
 Langkah setup AWS lengkap ada di [`deployment-plan.md`](docs/deployment-plan.md). Cara mengulang semua pengujian ada di bagian 6 [`TESTING.md`](docs/evidence/TESTING.md).
 
-## Kesesuaian dengan deliverable tugas
+## Arah pengembangan
 
-- **README dan arsitektur as-built**: dokumen ini, bagian Arsitektur dan As-built.
-- **Aplikasi yang berfungsi dan walkthrough AWS Console**: video demo (UI, VPC, security group, RDS, EC2), plus screenshot di [`docs/evidence/`](docs/evidence/).
-- **Desain arsitektur dan alasan pemilihan layanan (trade-off)**: bagian Layanan AWS dan trade-off di atas, dan slide trade-off di video.
-- **Bukti pengujian (API, persistence, security, failure/recovery)**: [`docs/evidence/`](docs/evidence/).
+Beberapa hal yang bisa dikembangkan dari sini:
 
-## Yang belum dikerjakan
-
-- Test dengan beban atau konkurensi tinggi.
-- Failover Multi-AZ (RDS Single-AZ dipilih demi biaya).
-- Test ulang `/health` setelah `connectTimeout`, saat RDS mati.
-- Membatasi SSH ke IP tertentu.
-- Autentikasi pada API dan UI. Saat ini siapa pun yang tahu alamatnya bisa mengakses.
-
-## Cleanup
-
-Setelah penilaian selesai, resource dihentikan supaya tidak memakai anggaran lab:
-
-1. RDS: pilih `loan-db`, lalu Actions, Stop temporarily (RDS menyala lagi otomatis setelah 7 hari), atau Delete kalau tidak dipakai lagi.
-2. EC2: Stop `MonolithicAppServer` (instance bawaan lab, jangan di-terminate), dan hentikan juga instance Cloud9 bawaan lab.
-3. Hapus security group `loan-app-sg` yang tidak terpasang, kalau memang tidak diperlukan.
+- **RDS Multi-AZ**, supaya ada failover otomatis kalau database bermasalah. Ini menutup trade-off Single-AZ di atas, dengan biaya sekitar dua kali lipat.
+- **Alamat yang tetap dan HTTPS.** Elastic IP atau domain di depan Application Load Balancer, supaya URL tidak berubah saat instance di-restart dan traffic bisa dienkripsi.
+- **Autentikasi** pada API dan UI (misalnya login atau API key). Saat ini siapa pun yang tahu alamatnya bisa mengakses.
+- **Akses admin yang lebih rapi.** Batasi SSH ke IP tertentu, atau ganti dengan Session Manager supaya port 22 tidak perlu dibuka.
+- **Secrets Manager** untuk password database, menggantikan file `.env` di server. Ini butuh IAM role di EC2.
+- **Test otomatis dan load test**, lalu auto scaling di belakang load balancer kalau beban naik. Sekarang semua pengujian manual dan satu instance.
+- **Menguji ulang `/health` saat RDS mati** setelah perbaikan `connectTimeout`, dan menambahkannya ke bukti.
 
 ## Struktur
 
@@ -202,6 +193,6 @@ docs/evidence/  screenshot, log pengujian, TESTING.md
 docs/demo/      video demo
 ```
 
-## Tim dan lisensi
+---
 
-Raka Bagus Samudra (NIU 543213). Lisensi MIT, sesuai `package.json`.
+Dibuat oleh Raka Bagus Samudra (NIU 543213). Lisensi MIT.
